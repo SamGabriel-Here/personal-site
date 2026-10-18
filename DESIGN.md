@@ -336,7 +336,7 @@ The header is fixed, 64px tall: the mark and the serif wordmark left, the nav ri
 The first visit in a tab opens on a void screen with the SG plate at its centre, punching on a fast loop (1.4s: holes in reading order 30ms apart, hold, clear), with the bits read out beneath it in mono, `01010011 01000111`, each 1 lighting dust as its hole punches, and the serif S and G under each byte. A script in `<head>` decides before first paint: not on a repeat visit in the tab (sessionStorage), with reduced motion, or with a deep link; no-script and crawlers never see it. It reveals once the page has loaded, the fonts are in and the backdrop can play (at least 1s, at most 3.5s), always inside the lit window of the cycle: the holes freeze lit, the readout fades, an iris opens from the plate's centre onto the page (0.9s), and the plate flies into the header and becomes the 22px mark there. The page's own entrance (exposure, focus pull, rise) is paused until the iris opens. Page states are `html.sg-loading` and `html.sg-reveal`: never name a root state after a component class, or the component's rules match the root (`.intro { display: none }` once blanked the whole page).
 
 ### Pointer
-A real mouse gets the chart's target mark as its cursor: a 6px dust dot on the exact pointer and the mark's four paper tick arms (1.5px by 6px, on a 36px box) trailing it at a 0.24 lerp, with a 1.5px void drop-shadow so it reads over the brightest cloud. Over anything that acts (links, buttons, labels) it locks on: the mark scales to 1.8, its vertical ticks turn dust, a dust ring closes at 70%, the side arms tuck away so they never sit on a label, and the dot shrinks. Over a picture or video it turns 45° and scales 1.5, a framing mark. Pressing tightens it to 0.78 of its scale. Text fields hide it and show the native caret. The system cursor is hidden only once a mouse has actually moved (`has-pointer` on the root); touch, pens, reduced motion and no-script keep the system cursor. The loop runs only while the mark is catching up.
+A branded arrow, chosen by the owner from four OS-drawn options: the familiar arrow silhouette in paper with a void outline and a dust tip, filling dust over anything that acts (links, buttons, labels). It is an image cursor (`cursor: url()` plus `image-set()` for a sharp 2x), drawn by the operating system, so it never lags the mouse; the earlier script-driven target mark trailed the pointer and read as too big and janky. Hotspot at the tip; text fields keep the text caret; touch devices never show it.
 
 ### The console (signature, desktop)
 - **Chart:** an SVG over the whole viewport. Each release is a target on the nebula (fixed fractions of the backdrop frame), drawn as a dot with four tick arms and its number, carried by the camera. A dashed paper route joins all eight; a dust trail draws the part already observed, up to the camera. The target in view is paper with dust arms; passed targets are dust.
@@ -374,8 +374,7 @@ The standard easing is `cubic-bezier(0.16, 1, 0.3, 1)`; nothing overshoots.
 - **Scan reveal (fallback plates):** a plate below the fold reads out left to right from `inset(0 100% 0 0)` at brightness 0.5 to `inset(-16px)` over 1.2s, its ticks lock in from 22px out, and its caption follows in 70ms steps.
 - **The mark, the ping, the ratio, the timeline:** see Components.
 - **Header tuck and nav glide:** see Navigation.
-- **Pointer:** see Components; transforms only, 0.4s on the mark's state changes, 0.12s on press.
-- **Reduced motion:** no exposure, focus pull, rising, fly-in, drift, camera, scan, lock, header tuck, ping or custom pointer. The console does not run; the plates stack as a list. The mark, the ratio and the timeline rest in their final state.
+- **Reduced motion:** no exposure, focus pull, rising, fly-in, drift, camera, scan, lock, header tuck or ping. The console does not run; the plates stack as a list. The mark, the ratio and the timeline rest in their final state.
 
 ## Do's and Don'ts
 
@@ -387,7 +386,7 @@ The standard easing is `cubic-bezier(0.16, 1, 0.3, 1)`; nothing overshoots.
 - **Do** keep the mark's bits exactly SG in ASCII.
 - **Do** keep controls at least 44px tall, action labels literal, and the name whole.
 - **Do** give every loop beside text a Pause/Play control, and pause any loop the page is hiding.
-- **Do** keep the system cursor for touch, pens, reduced motion and text fields; the custom pointer is for a mouse only.
+- **Do** keep the text caret in text fields; the arrow cursor is an image the operating system draws, never a script following the mouse.
 
 ### Don't:
 - **Don't** put a kicker above a heading, or a second italic word in a display line.
