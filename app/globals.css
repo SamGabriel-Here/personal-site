@@ -184,6 +184,159 @@ body {
   font-weight: 500;
 }
 
+/* ---------- the loader: the SG plate punching while the page gets ready ----------
+   Shown only when the head script adds html.sg-loading (first visit per tab, motion
+   welcome, no deep link). The plate loops a fast punch; on reveal an iris
+   opens from the plate onto the page and the plate flies into the header. */
+@property --iris {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.intro {
+  display: none;
+}
+html.sg-loading {
+  overflow: hidden;
+  /* keep the scrollbar's room so nothing shifts when the lock lifts */
+  scrollbar-gutter: stable;
+}
+html.sg-loading .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.intro-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--void);
+  /* fully shut: the soft edge (14px) must sit past the centre, or a blurred
+     pinhole of the nebula shows through before the reveal */
+  --iris: -16px;
+  -webkit-mask: radial-gradient(circle at var(--ix, 50%) var(--iy, 50%), transparent var(--iris), #000 calc(var(--iris) + 14px));
+  mask: radial-gradient(circle at var(--ix, 50%) var(--iy, 50%), transparent var(--iris), #000 calc(var(--iris) + 14px));
+}
+.intro-plate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  color: var(--paper);
+}
+.intro-mark {
+  display: block;
+}
+.intro-on {
+  fill: var(--dust);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: introPunch 1.4s var(--ease-out) infinite both;
+}
+/* each hole: punch in, hold while the rest arrive, clear, again */
+@keyframes introPunch {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  8%,
+  78% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.intro-bits {
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.intro-byte {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.intro-byte i {
+  font-style: normal;
+  color: var(--dim);
+  animation: introBit 1.4s var(--ease-out) infinite both;
+}
+.intro-byte i[data-b="1"] {
+  animation-name: introBitOn;
+}
+.intro-byte b {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--soft);
+}
+@keyframes introBit {
+  0% {
+    opacity: 0.25;
+  }
+  8%,
+  78% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0.25;
+  }
+}
+@keyframes introBitOn {
+  0% {
+    opacity: 0.25;
+    color: var(--dim);
+  }
+  8%,
+  78% {
+    opacity: 1;
+    color: var(--dust);
+  }
+  92%,
+  100% {
+    opacity: 0.25;
+    color: var(--dim);
+  }
+}
+/* the reveal: holes freeze lit, the readout goes, the iris opens from the
+   plate, and the plate flies to the header mark it becomes */
+html.sg-reveal .intro-on {
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+html.sg-reveal .intro-veil {
+  --iris: 150vmax;
+  transition: --iris 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+html.sg-reveal .intro-bits {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+html.sg-reveal .intro-mark {
+  transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(var(--fs, 0.23));
+  transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+}
+/* the header's own mark waits for the one flying in */
+html.sg-loading .bar .plate-mark {
+  visibility: hidden;
+}
+/* the page's entrance waits for the iris, then plays as it opens */
+html.sg-loading:not(.sg-reveal) :is(.plate-name, .enter, .backdrop-img.exposing) {
+  animation-play-state: paused;
+}
+
 /* ---------- the pointer: the chart's target mark, on the mouse ----------
    Shown only once a real mouse has moved (the class arrives with it), so
    touch, pens, reduced motion and no-script keep the system cursor. */
